@@ -1,0 +1,23 @@
+version: 1
+formatters:
+  custom:
+    format: "%(asctime)s - %(levelname)-8s - %(name)s - %(message)s"
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: custom
+    stream: ext://sys.stdout
+  file:
+    class: logging.FileHandler
+    level: INFO
+    formatter: custom
+    filename: logs/{{cookiecutter.project_slug}}.log
+loggers:
+  {{cookiecutter.project_slug}}:
+    level: INFO
+    handlers: [console, file]
+    propagate: no
+  root:
+    level: INFO
+    handlers: [console]
